@@ -1,0 +1,17 @@
+Parallel computing splits a task into smaller pieces that run at the same time. Dividing a large array among CPU cores is one example.
+Distributed computing coordinates work across independent computers through messages. Each machine has its own local memory.
+MPI stands for Message Passing Interface. It lets processes exchange data using operations such as send and receive.
+A rank identifies a process within an MPI communicator. In a two-process example, rank 0 sends a message and rank 1 receives it.
+An MPI tag distinguishes messages. A matching receive can select a particular source rank and tag.
+Docker packages an application with its dependencies in an image. A container is a running instance of an image.
+Docker Compose defines services, volumes and network settings in a YAML file. A port mapping lets a browser reach the web server in the container.
+An API allows programs to request data or operations. GET reads a resource, POST creates one, PUT replaces it and DELETE removes it in our student application.
+Database indexing speeds up lookups by mapping a search key to matching rows. An index costs extra storage and adds work when indexed data changes.
+A table scan examines records to find a match. A fair benchmark compares the same query and target on the same dataset.
+Speedup equals the original execution time divided by the improved execution time. A lookup falling from 28.829 to 2.635 microseconds is about 10.94 times faster.
+Load balancing distributes tasks among workers so that fewer workers sit idle while others remain busy.
+A race condition occurs when the result depends on the timing of concurrent operations on shared data. A lock can protect a critical section.
+A barrier makes each participating process wait until every participant reaches the synchronization point.
+RAG means retrieval-augmented generation. A retriever finds relevant passages and a language model uses them as context to answer a question.
+FAISS searches vectors by similarity. Inner product on unit vectors equals cosine similarity.
+LoRA adapts a model by training low-rank updates while keeping the original weights frozen.

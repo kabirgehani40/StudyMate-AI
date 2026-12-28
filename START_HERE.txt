@@ -1,0 +1,28 @@
+Kabeer | StudyMate AI | Demo ka order
+
+1. ZIP ko Extract All karo. Docker Desktop chalao. Start.bat double-click karo.
+   Pehli build internet se model aur packages download karegi. Agli demo se pehle test karo.
+2. http://localhost:7860 kholo. "What is MPI?" click karo. Source lines dikhao.
+3. "Prepare me for my exam in 3 days" click karo. Notes, quiz aur plan dikhao.
+4. Kisi English text PDF par Chat with source select karke ek relevant question poochho.
+5. Band karne ke liye PowerShell mein docker stop studymate-demo chalao.
+
+GitHub: https://github.com/signup
+Login ke baad https://github.com/new par studymate-ai repo banao.
+Upload files se extracted folder ke andar ki files upload karo. Commit changes karo.
+Hugging Face: https://huggingface.co/join
+Login karke https://huggingface.co/new-space par studymate-ai banao.
+Docker SDK aur blank template select karo. Public tabhi select karo jab code share karna ho.
+Files mein project ki files root par upload karo. README.md replace karna hai.
+Agar upload mein existing file conflict ho to README.md ko edit karke iska text paste karo.
+router.safetensors zaroor upload karo. Build ke baad App tab test karo.
+Sir ko GitHub repo aur working Space ke links do. ZIP ko as a single file upload mat karna.
+Public project mein personal documents, private details ya passwords share mat karna.
+
+Viva:
+RAG kya hai? Pehle source se relevant passages dhoondte hain. Phir Qwen unse jawab banata hai.
+FAISS kya karta hai? Query vector ko document vectors se compare karta hai.
+Fine-tune kya kiya? Qwen ke 5 possible tool tokens ke scores ki low-rank adjustment train ki.
+Kya poora model train hua? Nahi, base frozen tha. Sirf 3604 parameters train hue.
+Agent kaise kaam karta hai? Request dekh kar tool select karta hai. Exam par 3 tools chalata hai.
+Accuracy? 10 naye prompts par routing 2 se 8 correct hui. Ye answer accuracy nahi hai.

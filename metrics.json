@@ -1,0 +1,60 @@
+{
+  "training": 90,
+  "rank": 4,
+  "parameters": 3604,
+  "held_out": 10,
+  "before": 2,
+  "after": 8,
+  "checks": [
+    {
+      "prompt": "Explain database indexes",
+      "expected": "answer",
+      "actual": "answer"
+    },
+    {
+      "prompt": "What is message passing?",
+      "expected": "answer",
+      "actual": "answer"
+    },
+    {
+      "prompt": "Summarize these slides",
+      "expected": "notes",
+      "actual": "notes"
+    },
+    {
+      "prompt": "Make lecture notes",
+      "expected": "notes",
+      "actual": "plan"
+    },
+    {
+      "prompt": "Test me on processes",
+      "expected": "quiz",
+      "actual": "answer"
+    },
+    {
+      "prompt": "Generate multiple choice questions",
+      "expected": "quiz",
+      "actual": "quiz"
+    },
+    {
+      "prompt": "Make a 6 day timetable",
+      "expected": "plan",
+      "actual": "plan"
+    },
+    {
+      "prompt": "Create my study schedule",
+      "expected": "plan",
+      "actual": "plan"
+    },
+    {
+      "prompt": "My final exam is in 4 days",
+      "expected": "exam",
+      "actual": "exam"
+    },
+    {
+      "prompt": "Prepare me for the exam in 7 days",
+      "expected": "exam",
+      "actual": "exam"
+    }
+  ]
+}

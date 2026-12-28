@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StudyMate · Study room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10111b;color:#f3f3ff;font:15px/1.55 system-ui}aside{background:#151624;position:fixed;width:245px;inset:0 auto 0 0;padding:30px 20px;border-right:1px solid #2a2b40}b{font-size:22px;letter-spacing:-1px}i{color:#bcabff;font-style:normal}small{display:block;font:600 11px system-ui;text-transform:uppercase;letter-spacing:1.7px;color:#999db6;margin:36px 0 13px}button,select,label{cursor:pointer;font:inherit;background:#222338;color:inherit;border:1px solid #36374d;padding:10px 14px;border-radius:11px}button:hover,label:hover{border-color:#ac95ff;background:#322d50}button:disabled{cursor:default}label{display:block;border-style:dashed;text-align:center}#name{overflow-wrap:anywhere;margin:10px 0;color:#b8a5ff}nav button{display:block;background:none;border:0;width:100%;text-align:left;margin-bottom:4px;color:#bcbdd1}nav .on{background:#302949;color:#d4c5ff}main{margin-left:245px;min-height:100vh;background:radial-gradient(ellipse at top,#26213f,transparent 64%);padding:30px 6%}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{color:#bbbcd0;font-size:13px}header span{color:#72e6c0}article{max-width:840px;margin:10vh auto 0}h1{font-size:clamp(30px,4vw,52px);letter-spacing:-2px;line-height:1.1;margin:12px 0}p{color:#b8b9d0}form,section{background:#1b1c2d;border:1px solid #38394e;border-radius:20px;padding:22px;margin:25px 0 18px}form:focus-within{border-color:#9c85ff}textarea{resize:vertical;min-height:88px;width:100%;border:none;font:17px system-ui;background:none;color:white;outline:none}#go{background:#b39aff;color:#19122e;font-weight:700;padding:11px 25px}#quick{display:flex;gap:8px;flex-wrap:wrap}#quick button{font-size:13px}h2{margin:0;font-size:19px}section p{white-space:pre-wrap;color:#d7d7eb}section button{margin:3px}#status{margin-top:24px;color:#ae9eff}section{animation:appear .25s ease} @keyframes appear{from{transform:translateY(6px);opacity:.5}}@media(max-width:760px){aside{position:static;width:auto;padding:14px}nav,aside small{display:none}main{margin:0;padding:20px}article{margin-top:32px}}
+select,option{color:#eeeaff;background:#24253a}</style>
+<aside><b><i>✦</i> StudyMate</b><small>Workspace</small><nav></nav><small>Study material</small><div id="name">PDC · 17 passages</div><label id="zone">＋ Upload PDF<input type="file" hidden accept=".pdf"></label><p style="font-size:12px">Text PDF · 40 pages · 5 MB<br>Use non-sensitive material.</p><button id="reset" hidden>Use PDC notes</button></aside>
+<main><header>Workspace / Study room <span>● &nbsp; Qwen 0.5B + FAISS</span></header><article><small>Personal study assistant</small><h1>What do you want to <i>learn?</i></h1><p>Ask about your material or turn a chapter into a revision session.</p>
+<form><textarea aria-label="Study request" required maxlength="400" placeholder="Prepare me for my exam in 3 days"></textarea><div class="row"><select aria-label="Tool"></select><button id="go">Study &nbsp; ↗</button></div></form>
+<div id="quick"></div><div role="status" id="status"></div><div id="out"></div></article></main>
+<script>
+const $=s=>document.querySelector(s),box=$('textarea'),mode=$('select'),out=$('#out'),msg=$('#status');
+let file=null;
+function add(p,t,s){const a=document.createElement(t);a.textContent=s;p.append(a);return a}
+function choose(k){mode.value=k;document.querySelectorAll('nav button').forEach(b=>b.className=b.dataset.k===k?'on':'')}
+for(const [k,v] of Object.entries({auto:'✦  Auto agent',answer:'Chat with source',notes:'Key notes',quiz:'Practice quiz',plan:'Study plan',exam:'Exam pack'})){
+ add(mode,'option',v).value=k;let b=add($('nav'),'button',v);b.dataset.k=k;b.onclick=()=>{choose(k);box.value=({notes:'Summarize my reading',quiz:'Quiz me',plan:'Make a 3 day plan',exam:'Prepare me for my exam in 3 days'})[k]||'';box.focus()}}
+mode.onchange=()=>choose(mode.value);choose('auto')
+for(const q of ['What is MPI?','Make short notes','Quiz me','Prepare me for my exam in 3 days'])add($('#quick'),'button',q).onclick=()=>{choose('auto');box.value=q;$('form').requestSubmit()}
+function source(f){if(f&&f.size>5242880)return alert('Maximum 5 MB');file=f;$('#name').textContent=f?f.name:'PDC · 17 passages';$('#reset').hidden=!f;out.replaceChildren();msg.textContent=''}
+$('input').onchange=e=>source(e.target.files[0]);$('#reset').onclick=()=>{$('input').value='';source(null)}
+$('#zone').ondragover=e=>e.preventDefault();$('#zone').ondrop=e=>{e.preventDefault();source(e.dataTransfer.files[0])}
+function panel(title){const s=add(out,'section','');add(s,'h2',title);return s}
+$('form').onsubmit=async e=>{
+ e.preventDefault();if($('#go').disabled)return;$('#go').disabled=true;out.replaceChildren();msg.textContent='Reading your material… First model load can take a minute.';
+ const fd=new FormData();fd.append('mode',mode.value);fd.append('q',box.value);if(file)fd.append('file',file)
+ try{const r=await fetch('/study',{method:'POST',body:fd});if(r.status>=500)throw Error('Model unavailable. Check the server log or select Key notes.');const d=await r.json();if(d.error)throw Error(d.error);
+ msg.textContent=d.count+' passages  /  '+d.steps.join(' → ')
+ if(d.answer){const a=panel('Answer');add(a,'p',d.answer);for(const [l,t] of d.sources)add(a,'p',l+' · '+t)}
+ if(d.notes){const a=panel('Key notes');for(const [l,t] of d.notes)add(a,'p',l+' · '+t)}
+ if(d.quiz){const a=panel('Practice quiz');if(!d.quiz.length)add(a,'p','Upload more text for a quiz.');for(const item of d.quiz){add(a,'p',item.question);const group=add(a,'div','');for(const opt of item.options)add(group,'button',opt).onclick=()=>{group.querySelectorAll('button').forEach(b=>b.disabled=true);add(group,'p',(opt===item.correct?'Correct!':'Answer: '+item.correct)+' · '+item.source)}}}
+ if(d.plan){const a=panel('Study plan');d.plan.forEach((t,i)=>add(a,'p','Day '+(i+1)+' · '+t))}
+ }catch(err){msg.textContent=err.message}finally{$('#go').disabled=false}}
+</script></html>
